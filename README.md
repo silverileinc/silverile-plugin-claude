@@ -41,7 +41,7 @@ Your organization may control which plugins you can add.
 
 ## Add the plugin
 
-On Claude web, Desktop, or Cowork, open **Customize**, then **Plugins**, search for **Silverile**, and select **Add**. In Claude Code, open the plugins menu and choose **Silverile** there. Start a new session if prompted, then check that Silverile is enabled.
+On Claude web, Desktop, or Cowork, open **Customize**, then **Plugins**, search for **Silverile Plugin**, and select **Add**. In Claude Code, open the plugins menu and choose **Silverile Plugin** there. Start a new session if prompted, then check that Silverile Plugin is enabled.
 
 ## Connect your Silverile account
 
