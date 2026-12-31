@@ -9,6 +9,7 @@
     {
       "name": "silverile-plugin",
       "source": "./",
+      "category": "productivity",
       "description": "Work with Silverile stories, sprints, defects, test cases, and PentaPetal project plans through Monty."
     }
   ]
