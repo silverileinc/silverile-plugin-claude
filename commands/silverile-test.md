@@ -221,6 +221,14 @@ They grant no additional execution or write permissions.
   A department description retest, for example, cannot certify a case that
   also requires project forms and dashboard charts. Record only assertions
   actually exercised and identify remaining scope explicitly.
+- For archive or retention checks, distinguish dialog behavior from data
+  preservation. Exercise Cancel, replacement-default selection, archive,
+  reload, and approved cleanup as applicable. Verify historical run evidence
+  and profile ID/version references separately against saved records; a
+  confirmation message or read-only archived profile does not establish that
+  linked evidence is unchanged. Use approved read-only access when needed.
+  State when only the selected theme or viewport was tested. Preserve the
+  original defaults and record any intentional changes or remaining fixtures.
 - Report functional observations, focused test results, and broader build
   health accurately. If compilation prevents a test run, name the failing
   files or methods and say the tests did not execute. Retain valid functional
@@ -302,3 +310,66 @@ retest or saved proof alone does not authorize closing the defect, accepting
 its story, or recording time. If story acceptance is requested, check its
 saved test results and remaining active defects and preview that change
 separately; do not claim a fresh full regression from a focused defect retest.
+
+## Complete an approved story transition efficiently
+
+- A passing test or remark does not itself authorize Accepted. When the user
+  requests acceptance, review relevant saved evidence and scope limitations,
+  then resolve the target lifecycle status from project lookup values; reuse
+  already verified values for this project during the same task.
+- Preview `update_story` and use the API's `workflow_readiness` as the source
+  of transition requirements. Review all `blockers` together, including their
+  exact fields and codes. The API evaluates the merged proposal, current
+  ownership, sprint, applicable metadata, point limits, and open defects.
+  Do not duplicate those rules in the skill, infer that every field in a
+  combined error is missing, or treat a field omitted from a detail response
+  as empty. An existing product team needs no change merely because an error
+  mentions product teams. If readiness is unavailable, report the blocker;
+  do not probe prerequisites by repeatedly attempting writes.
+- Resolve only missing choices. Group developer, QA, sprint, estimate, or
+  other required decisions into one `update_story` proposal containing the
+  approved `assignedToId`, `qaAssignedToId`, `points`, explicit `sprintId` when
+  chosen, and `statusId` (or an unambiguous Kanban alternative). Resolve user
+  names to verified project-member IDs; use `me` only when the user requested
+  the authenticated account. Omit fields whose existing values should remain.
+  Show that combined preview, its effective owners/sprint and all blockers.
+  Ask once only if that exact proposal has not already been explicitly approved.
+  Never invent an estimate or assign the current user by default. Apply
+  explicitly supplied choices without asking again. Preserve
+  existing assignments, sprint, product team, and unrelated fields.
+- Reuse explicit authorization for the exact payload across continuation,
+  refreshed previews, or expired previews. A newly discovered requirement
+  needs approval only for the new decision. If any proposed value or side
+  effect changes, show that difference and obtain the necessary approval.
+  A refreshed preview or a readback is not a new user decision. If a preview
+  expired, reconcile state, refresh the unchanged proposal, and reuse the
+  existing approval; do not ask the same question again.
+- After approval, confirm that same `update_story` once. The API revalidates
+  and saves the owners, points, explicit sprint or approved current-sprint
+  auto-add, and status together. Do not split this approved proposal into
+  `assign_work_item`, points updates, `add_story_to_sprint`, and a status move.
+  Standalone assignment and sprint tools remain for independently requested
+  changes, including defect assignments. Explicit sprint selection requires
+  a status in the combined update; omit sprintId to retain an existing sprint
+  or use the normal current-sprint auto-add.
+- If combined-update capability or readiness is unavailable, stop the write
+  and report the required API/MCP deployment. Never fall back to separately
+  saving prerequisites after a rejected or unsupported combined proposal.
+- Distinguish the single user approval from the tool protocol's preview/save
+  calls and any client permission cards. Do not ask the user to approve each
+  field again or describe execution/wait cards as new decisions. Use concise,
+  distinct progress labels for preview, save, and verification. Honor the
+  host's permission controls; never silently approve or weaken them to hide
+  cards, and do not promise that one conversational approval removes them.
+- Read independent prerequisites together when possible, but keep dependent
+  writes sequential. Avoid redundant project, identity, sprint, and lookup
+  calls when authoritative values are already established for this task.
+  After successful writes, perform one final story readback covering status,
+  developer, QA, sprint, and points; fetch other evidence only when it resolves
+  an actual uncertainty. Report the verified outcome concisely.
+- On a failed or timed-out write, read back the current state before deciding
+  whether another write is needed. Legacy versions may have partially saved
+  sprint or status changes; a failure is not proof that nothing changed.
+  Preserve valid evidence, report remaining blockers together, and follow the
+  tool's error contract. Do not blindly retry, repeatedly ask for the same
+  approval, or record time without the user's request.
